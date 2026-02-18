@@ -5,12 +5,14 @@ public class EmployeeDTO {
 	private int id;
 	private int depno;
 	private String field;
-	public EmployeeDTO(String empName, int id, int depno, String field) {
+	private String phoneNumber;
+	public EmployeeDTO(String empName, int id, int depno, String field, String phoneNumber) {
 		super();
 		EmpName = empName;
 		this.id = id;
 		this.depno = depno;
 		this.field = field;
+		this.phoneNumber = phoneNumber;
 	}
 	public String getEmpName() {
 		return EmpName;
@@ -35,6 +37,12 @@ public class EmployeeDTO {
 	}
 	public void setField(String field) {
 		this.field = field;
+	}
+	public String getPhoneNumber() {
+		return phoneNumber;
+	}
+	public void setPhoneNumber(String phoneNumber) {
+		this.phoneNumber = phoneNumber;
 	}
 	
 

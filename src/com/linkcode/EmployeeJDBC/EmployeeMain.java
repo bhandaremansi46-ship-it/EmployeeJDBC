@@ -26,7 +26,9 @@ public class EmployeeMain {
 				int deptno =sc.nextInt();
 				System.out.println("Enter a field ");
 				String field=sc.next();
-				dao.addEmployee(new EmployeeDTO(name, id , deptno , field));
+				System.out.println("Enter Employee phone number");
+				String phoneNumber=sc.next();
+				dao.addEmployee(new EmployeeDTO(name, id , deptno , field, phoneNumber));
 			}
 			case 2->{
 				System.out.println("Enter Employee id");
