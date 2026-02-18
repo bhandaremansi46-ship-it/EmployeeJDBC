@@ -11,13 +11,14 @@ public class EmployeeDAO {
 	  try {
 		Connection connection=EmployeeDatabaseCon.dbconnection();
 		
-		String query="INSERT INTO employee (emp_name, id, depno, field) VALUES (?, ?, ?, ?)";
+		String query="INSERT INTO employee (emp_name, id, depno, field, phone_number) VALUES (?, ?, ?, ?, ?)";
 		
 		PreparedStatement ps=connection.prepareStatement(query);
 		ps.setString(1, emp.getEmpName());
 		ps.setInt(2,emp.getId());
 		ps.setInt(3, emp.getDepno());
 		ps.setString(4, emp.getField());
+		ps.setString(5, emp.getPhoneNumber());
 		
 		ps.executeUpdate();
 		
@@ -43,7 +44,8 @@ public class EmployeeDAO {
               System.out.println("1) Employee Name");
               System.out.println("2) Employee Department no");
               System.out.println("3) Employee Field");
-              System.out.println("4) Exit");
+              System.out.println("4) Employee Phone Number");
+              System.out.println("5) Exit");
 
               int ch = sc.nextInt();
 
@@ -101,6 +103,23 @@ public class EmployeeDAO {
                   }
 
                   case 4 -> {
+                      String query = "UPDATE employee SET phone_number=? WHERE id=?";
+                      System.out.println("Enter Phone Number");
+                      String phoneNumber = sc.next();
+
+                      PreparedStatement ps = connection.prepareStatement(query);
+                      ps.setString(1, phoneNumber);
+                      ps.setInt(2, id);
+
+                      int rows = ps.executeUpdate();
+                      System.out.println(rows > 0
+                              ? "Employee phone number updated successfully"
+                              : "Employee not found");
+
+                      ps.close();
+                  }
+
+                  case 5 -> {
                       System.out.println("Exit update menu");
                       connection.close();
                       return;   // ✅ DO NOT close Scanner here
@@ -119,7 +138,7 @@ public class EmployeeDAO {
 	  try {
 		Connection connection=EmployeeDatabaseCon.dbconnection();
 		
-		String query="SELECT emp_name, id, depno, field FROM employee WHERE id=?";
+		String query="SELECT emp_name, id, depno, field, phone_number FROM employee WHERE id=?";
 		
 		PreparedStatement ps=connection.prepareStatement(query);
 		ps.setInt(1, id);
@@ -127,7 +146,7 @@ public class EmployeeDAO {
 		ResultSet set=ps.executeQuery();
 		
 		if(set.next()) {
-			System.out.println(set.getString(1)+"||"+set.getInt(2)+"||"+set.getInt(3)+"||"+set.getString(4));
+			System.out.println(set.getString(1)+"||"+set.getInt(2)+"||"+set.getInt(3)+"||"+set.getString(4)+"||"+set.getString(5));
 		}else {
 			System.out.println("Employee not found");
 		}
@@ -144,13 +163,13 @@ public class EmployeeDAO {
 	  try {
 		Connection connection=EmployeeDatabaseCon.dbconnection();
 		
-		String query="SELECT emp_name, id, depno, field FROM employee";
+		String query="SELECT emp_name, id, depno, field, phone_number FROM employee";
 		
 		PreparedStatement ps=connection.prepareStatement(query);
 		ResultSet set=ps.executeQuery();
 		
 		while(set.next()) {
-			System.out.println( set.getString(1)+"||"+set.getInt(2)+"||"+set.getInt(3)+"||"+set.getString(4));
+			System.out.println( set.getString(1)+"||"+set.getInt(2)+"||"+set.getInt(3)+"||"+set.getString(4)+"||"+set.getString(5));
 		}
 		connection.close();
 		ps.close();
